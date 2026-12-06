@@ -18,7 +18,7 @@ require('nvim-tree').setup({
   },
   filters = {
     dotfiles = false, -- Show hidden files
-    custom = { '.git', 'node_modules', '.cache' },
+    custom = { '^\\.git$', '^node_modules$', '^\\.cache$' },
   },
   actions = {
     open_file = {
@@ -27,4 +27,4 @@ require('nvim-tree').setup({
   },
 })
 
-vim.keymap.set('n', '<leader>e', '<cmd>NvimTreeToggle<cr>', { desc = 'File tree' })
+vim.keymap.set('n', '<leader>e', '<cmd>NvimTreeFindFileToggle<cr>', { desc = 'File tree (at current file)' })

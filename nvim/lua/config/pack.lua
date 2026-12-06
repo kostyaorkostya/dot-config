@@ -17,34 +17,27 @@ end
 vim.pack.add({
   gh('maxmx03/solarized.nvim'),
   gh('nvim-tree/nvim-web-devicons'),
-  { src = gh('nvim-treesitter/nvim-treesitter'), version = 'master' },
+  { src = gh('nvim-treesitter/nvim-treesitter'), version = 'main' },
   gh('neovim/nvim-lspconfig'),
-  gh('j-hui/fidget.nvim'),
-  gh('hrsh7th/nvim-cmp'),
-  gh('hrsh7th/cmp-buffer'),
-  gh('hrsh7th/cmp-nvim-lsp'),
-  gh('hrsh7th/cmp-path'),
   gh('stevearc/conform.nvim'),
-  gh('akinsho/bufferline.nvim'),
-  gh('nvim-lualine/lualine.nvim'),
   gh('nvim-tree/nvim-tree.lua'),
   gh('preservim/tagbar'),
   gh('mhinz/vim-startify'),
-  gh('rust-lang/rust.vim'),
   gh('folke/which-key.nvim'),
+  gh('ibhagwan/fzf-lua'),
+  gh('lewis6991/gitsigns.nvim'),
 }, { confirm = false })
 
 for _, name in ipairs({
   'colorscheme',
   'treesitter',
   'lsp',
-  'cmp',
   'conform',
-  'bufferline',
-  'lualine',
   'tree',
   'tagbar',
   'which-key',
+  'fzf',
+  'gitsigns',
 }) do
   require('plugins.' .. name)
 end

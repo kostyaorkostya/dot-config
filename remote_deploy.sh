@@ -1,12 +1,12 @@
 #!/bin/bash -e
 
-REPO_DIR="$(mktemp -d -t 'yazevnul-dot-config.XXXXXXXXXX')"
+REPO_DIR="$(mktemp -d -t 'dot-config.XXXXXXXXXX')"
 
 cleanup() {
-    rm -rf "${REPO_DIR}"
+  rm -rf "${REPO_DIR}"
 }
 
 trap cleanup EXIT
 
-git clone --quiet https://github.com/yazevnul/dot-config.git "${REPO_DIR}"
+git clone --quiet https://github.com/kostyaorkostya/dot-config.git "${REPO_DIR}"
 eval "${REPO_DIR}/deploy.sh"

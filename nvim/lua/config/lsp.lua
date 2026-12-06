@@ -14,11 +14,8 @@ vim.lsp.config('lua_ls', {
       runtime = {
         version = 'LuaJIT',
       },
-      diagnostics = {
-        globals = { 'vim' }, -- Recognize vim global
-      },
       workspace = {
-        library = vim.api.nvim_get_runtime_file('', true), -- Neovim runtime files
+        library = { vim.env.VIMRUNTIME },
         checkThirdParty = false, -- Disable annoying prompts
       },
     },
@@ -28,23 +25,14 @@ vim.lsp.config('lua_ls', {
 vim.lsp.config('rust_analyzer', {
   settings = {
     ['rust-analyzer'] = {
-      diagnostics = {
-        enable = true,
+      check = {
+        command = 'clippy',
       },
       imports = {
         granularity = {
           group = 'module',
         },
         prefix = 'self',
-      },
-      cargo = {
-        allFeatures = true,
-        buildScripts = {
-          enable = true,
-        },
-      },
-      procMacro = {
-        enable = true,
       },
     },
   },
